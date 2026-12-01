@@ -1,0 +1,115 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main_script"]
+
+[sub_resource type="Environment" id="Environment_cave"]
+background_mode = 1
+background_color = Color(0.031, 0.036, 0.045, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.11, 0.13, 0.17, 1)
+ambient_light_energy = 0.55
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.04, 0.05, 0.07, 1)
+fog_density = 0.14
+fog_sky_affect = 0.0
+fog_depth_begin = 2.0
+fog_depth_end = 15.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Stone"]
+albedo_color = Color(0.19, 0.2, 0.22, 1)
+roughness = 0.88
+metallic = 0.05
+
+[sub_resource type="StandardMaterial3D" id="Mat_Timber"]
+albedo_color = Color(0.24, 0.16, 0.11, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_GoldVein"]
+albedo_color = Color(0.76, 0.59, 0.22, 1)
+metallic = 0.85
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.35, 0.25, 0.06, 1)
+emission_energy_multiplier = 0.35
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_cave")
+
+[node name="CaveGeometry" type="Node3D" parent="."]
+
+[node name="TunnelFloor" type="CSGBox3D" parent="CaveGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -5)
+size = Vector3(3.4, 0.3, 18)
+material = SubResource("Mat_Stone")
+
+[node name="TunnelCeiling" type="CSGBox3D" parent="CaveGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.15, -5)
+size = Vector3(3.6, 0.4, 18)
+material = SubResource("Mat_Stone")
+
+[node name="TunnelWallLeft" type="CSGBox3D" parent="CaveGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.5, -5)
+size = Vector3(0.5, 3.2, 18)
+material = SubResource("Mat_Stone")
+
+[node name="TunnelWallRight" type="CSGBox3D" parent="CaveGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.5, -5)
+size = Vector3(0.5, 3.2, 18)
+material = SubResource("Mat_Stone")
+
+[node name="FaceWall" type="CSGBox3D" parent="CaveGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -6.5)
+size = Vector3(3.4, 3.2, 0.8)
+material = SubResource("Mat_Stone")
+
+[node name="OreVein" type="CSGBox3D" parent="CaveGeometry/FaceWall"]
+transform = Transform3D(0.953717, -0.300706, 0, 0.300706, 0.953717, 0, 0, 0, 1, 0.45, 0.05, 0.41)
+size = Vector3(0.45, 0.16, 0.08)
+material = SubResource("Mat_GoldVein")
+
+[node name="TimberFrame1" type="Node3D" parent="CaveGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
+
+[node name="PostL" type="CSGBox3D" parent="CaveGeometry/TimberFrame1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.45, 0)
+size = Vector3(0.22, 2.9, 0.22)
+material = SubResource("Mat_Timber")
+
+[node name="PostR" type="CSGBox3D" parent="CaveGeometry/TimberFrame1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.45, 0)
+size = Vector3(0.22, 2.9, 0.22)
+material = SubResource("Mat_Timber")
+
+[node name="BeamTop" type="CSGBox3D" parent="CaveGeometry/TimberFrame1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+size = Vector3(2.8, 0.22, 0.24)
+material = SubResource("Mat_Timber")
+
+[node name="DwarfRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.5)
+
+[node name="DwarfBody" type="CSGCylinder3D" parent="DwarfRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+radius = 0.34
+height = 1.15
+material = SubResource("Mat_Timber")
+
+[node name="DwarfHead" type="CSGSphere3D" parent="DwarfRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+radius = 0.22
+material = SubResource("Mat_Stone")
+
+[node name="MainLight" type="OmniLight3D" parent="DwarfRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 1.18, -0.45)
+light_color = Color(0.62, 0.89, 0.42, 1)
+light_energy = 2.4
+omni_range = 7.5
+omni_attenuation = 1.4
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0, 1.42, -3.5)
+fov = 68.0
